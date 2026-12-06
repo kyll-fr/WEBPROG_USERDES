@@ -16,9 +16,6 @@ const Home = () => {
           className="absolute inset-0 w-full h-full object-cover object-[40%_center]"
         />
 
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-[#191631]/50" />
-
         {/* Content */}
         <div className="relative z-10 px-6 md:px-12 lg:px-20 pt-32 md:pt-40 pb-12">
 
@@ -34,20 +31,17 @@ const Home = () => {
 
               <p className="text-white text-base md:text-lg leading-relaxed">
                 Ad Astra Per Aspera, <i>username!</i>
-                <br />
-                <br />
+                <br/>
+                <br/>
 
-                Memorialis is an application made for remembering,
-                reminding, and re-checking memories that might've
-                been forgotten in the haze of living.
+                Memorialis is an application made for remembering, reminding, and re-checking 
+                <br/>
+                memories that might've been forgotten in the haze of living.
 
-                <br />
-                <br />
+                <br/>
+                <br/>
 
-                Remember:
-                <br />
-                In Somnis Veritas,
-                There is Truth in Dreams.
+                <i>Remember</i>: In Somnis Veritas, There is Truth in Dreams.
               </p>
 
             </div>
