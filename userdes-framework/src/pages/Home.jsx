@@ -22,7 +22,7 @@ const Home = () => {
           <div className="max-w-5xl ml-auto text-right">
 
             {/* Title */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold !text-[#EBD570] mb-6">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold !text-[#EBD570] mb-6 mt-20">
               Memorialis
               </h1>
 
