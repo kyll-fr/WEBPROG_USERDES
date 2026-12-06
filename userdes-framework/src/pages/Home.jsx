@@ -13,7 +13,7 @@ const Home = () => {
         <img
           src="/images/Final_Prototype.jpg"
           alt="Memorialis Background"
-          className="absolute inset-0 w-full h-full object-cover object-[40%_center]"
+          className="absolute inset-0 w-full h-full object-cover object-[10%_center]"
         />
 
         {/* Content */}
