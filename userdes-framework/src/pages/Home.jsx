@@ -25,9 +25,9 @@ const Home = () => {
           <div className="max-w-5xl ml-auto text-right">
 
             {/* Title */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-[#EBD570] mb-6">
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold !text-[#EBD570] mb-6">
               Memorialis
-            </h1>
+              </h1>
 
             {/* Text Under Title */}
             <div className="flex flex-col items-end">
