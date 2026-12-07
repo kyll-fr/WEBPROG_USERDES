@@ -1,16 +1,16 @@
-  import { BrowserRouter, Routes, Route } from "react-router-dom";
-  import Home from "./pages/Home";
-  import Notes from "./pages/Notes";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Notes from "./pages/Notes";
 
-  function App() {
-    return (
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/notes" element={<Notes />} />
-        </Routes>
-      </BrowserRouter>
-    );
-  }
+function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/notes" element={<Notes />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
 
-  export default App;
+export default App;
