@@ -77,7 +77,7 @@ function Notes() {
   };
 
   return (
-    <div className="min-h-screen flex bg-[#33235A]">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[#33235A] pb-24 lg:pb-0">
 
       {/* Main Notes Section */}
       <main className="flex-1 min-w-0 w-full p-3 sm:p-5 md:p-8">
@@ -150,11 +150,10 @@ function Notes() {
 
         </div>
       </main>
-
-      {/* Right Sidebar - Desktop Only */}
-      <aside className="hidden lg:block w-64 shrink-0">
-        <Sidebar />
-      </aside>
+      
+      <aside className="w-full lg:w-64 shrink-0">
+        <Sidebar/>
+        </aside>
 
     </div>
   );

@@ -1,4 +1,3 @@
-
 function Toolbar({ editorRef }) {
   const formatText = (command, value = null) => {
     if (!editorRef?.current) return;
@@ -7,91 +6,109 @@ function Toolbar({ editorRef }) {
     document.execCommand(command, false, value);
   };
 
-  return (
-    <div className="flex flex-wrap items-center justify-center gap-4 bg-[#33235A] p-5 rounded-xl">
+  const buttonStyle =
+    "min-w-10 px-3 py-2 text-sm sm:text-base bg-[#6665B3] text-white rounded-lg hover:bg-[#b493ff] hover:text-black transition";
 
+  return (
+    <div className="w-full flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-[#33235A] p-3 sm:p-5 rounded-xl">
+
+      {/* Bold */}
       <button
+        type="button"
+        onMouseDown={(e) => e.preventDefault()}
         onClick={() => formatText("bold")}
-        className="px-3 py-2 bg-[#6665B3] text-white rounded hover:bg-[#b493ff]"
+        className={buttonStyle}
         title="Bold"
       >
         <b>B</b>
       </button>
 
+      {/* Italic */}
       <button
+        type="button"
+        onMouseDown={(e) => e.preventDefault()}
         onClick={() => formatText("italic")}
-        className="px-3 py-2 bg-[#6665B3] text-white rounded hover:bg-[#b493ff]"
+        className={buttonStyle}
         title="Italic"
       >
         <i>I</i>
       </button>
 
+      {/* Underline */}
       <button
+        type="button"
+        onMouseDown={(e) => e.preventDefault()}
         onClick={() => formatText("underline")}
-        className="px-3 py-2 bg-[#6665B3] text-white rounded hover:bg-[#b493ff]"
+        className={buttonStyle}
         title="Underline"
       >
         <u>U</u>
       </button>
 
-      <div className="w-px h-7 bg-purple-300 mx-1" />
-
+      {/* Alignment */}
       <button
+        type="button"
+        onMouseDown={(e) => e.preventDefault()}
         onClick={() => formatText("justifyLeft")}
-        className="px-3 py-2 bg-[#6665B3] text-white rounded hover:bg-[#b493ff]"
+        className={buttonStyle}
         title="Align left"
       >
         ≡
       </button>
 
       <button
+        type="button"
+        onMouseDown={(e) => e.preventDefault()}
         onClick={() => formatText("justifyCenter")}
-        className="px-3 py-2 bg-[#6665B3] text-white rounded hover:bg-[#b493ff]"
+        className={buttonStyle}
         title="Center"
       >
         ☰
       </button>
 
       <button
+        type="button"
+        onMouseDown={(e) => e.preventDefault()}
         onClick={() => formatText("justifyRight")}
-        className="px-3 py-2 bg-[#6665B3] text-white rounded hover:bg-[#b493ff]"
+        className={buttonStyle}
         title="Align right"
       >
         ⇥
       </button>
 
-      <div className="w-px h-7 bg-purple-300 mx-1" />
-
-      <label className="flex items-center gap-2 text-white text-sm">
+      {/* Text Color */}
+      <label className="flex items-center gap-2 text-white text-xs sm:text-sm bg-[#6665B3] px-3 py-2 rounded-lg">
         Text
         <input
           type="color"
           onChange={(e) => formatText("foreColor", e.target.value)}
-          className="w-7 h-7 cursor-pointer"
+          className="w-6 h-6 cursor-pointer"
           title="Text color"
         />
       </label>
 
-      <label className="flex items-center gap-2 text-white text-sm">
+      {/* Highlight Color */}
+      <label className="flex items-center gap-2 text-white text-xs sm:text-sm bg-[#6665B3] px-3 py-2 rounded-lg">
         Highlight
         <input
           type="color"
           onChange={(e) => formatText("hiliteColor", e.target.value)}
-          className="w-7 h-7 cursor-pointer"
+          className="w-6 h-6 cursor-pointer"
           title="Highlight color"
         />
       </label>
 
+      {/* Font Size */}
       <select
         onChange={(e) => formatText("fontSize", e.target.value)}
-        className="px-2 py-2 rounded bg-white text-[#33235A]"
+        className="max-w-full px-3 py-2 text-sm sm:text-base rounded-lg bg-white text-[#33235A] outline-none"
         defaultValue="3"
         title="Font size"
       >
         <option value="2">Small</option>
         <option value="3">Normal</option>
         <option value="4">Large</option>
-        <option value="5">Extra large</option>
+        <option value="5">Extra Large</option>
       </select>
 
     </div>

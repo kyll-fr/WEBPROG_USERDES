@@ -1,4 +1,3 @@
-
 import Sidebar from "../components/Sidebar";
 import SymbolCard from "../components/SymbolCard";
 import { Link } from "react-router-dom";
