@@ -27,19 +27,16 @@ function Notes() {
   const [currentPage, setCurrentPage] = useState(0);
   const editorRef = useRef(null);
 
-  // Automatically save notes
   useEffect(() => {
     localStorage.setItem("memorialis-pages", JSON.stringify(pages));
   }, [pages]);
 
-  // Load selected page
   useEffect(() => {
     if (editorRef.current) {
       editorRef.current.innerHTML = pages[currentPage]?.content || "";
     }
   }, [currentPage]);
 
-  // Save writing changes
   const handleEditorInput = () => {
     if (!editorRef.current) return;
 
@@ -53,7 +50,6 @@ function Notes() {
     setPages(updatedPages);
   };
 
-  // Update title
   const updateTitle = (value) => {
     const updatedPages = [...pages];
 
@@ -65,7 +61,6 @@ function Notes() {
     setPages(updatedPages);
   };
 
-  // Add new page
   const addPage = () => {
     const newPage = {
       title: "Untitled",
@@ -79,13 +74,10 @@ function Notes() {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[#33235A] pb-24 lg:pb-0">
 
-      {/* Main Notes Section */}
       <main className="flex-1 min-w-0 w-full p-3 sm:p-5 md:p-8">
 
-        {/* White Notebook Container */}
         <div className="w-full max-w-5xl mx-auto bg-white rounded-xl shadow-xl p-4 sm:p-6 md:p-10">
 
-          {/* Notebook Title */}
           <input
             type="text"
             value={pages[currentPage]?.title || ""}
@@ -94,7 +86,6 @@ function Notes() {
             className="w-full min-w-0 text-xl sm:text-2xl md:text-3xl font-bold text-[#33235A] bg-transparent border-b-2 border-[#D6C99A] pb-3 mb-4 outline-none"
           />
 
-          {/* Writing Area */}
           <div
             ref={editorRef}
             contentEditable
@@ -103,7 +94,6 @@ function Notes() {
             className="min-h-[400px] sm:min-h-[450px] md:min-h-[550px] w-full text-[#33235A] text-sm sm:text-base leading-7 sm:leading-8 outline-none whitespace-pre-wrap break-words overflow-x-auto"
           />
 
-          {/* Page Navigation */}
           <div className="flex flex-wrap justify-between items-center gap-2 sm:gap-3 mt-6 sm:mt-8 pt-5 border-t border-[#D6C99A]">
 
             <button
@@ -133,7 +123,6 @@ function Notes() {
             </button>
           </div>
 
-          {/* Add Page */}
           <div className="text-center mt-5">
             <button
               onClick={addPage}
@@ -143,7 +132,6 @@ function Notes() {
             </button>
           </div>
 
-          {/* Responsive Toolbar */}
           <div className="mt-6 sm:mt-8 pt-5 border-t border-[#D6C99A]">
             <Toolbar editorRef={editorRef} />
           </div>

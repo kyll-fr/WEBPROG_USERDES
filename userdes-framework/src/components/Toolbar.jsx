@@ -6,13 +6,11 @@ function Toolbar({ editorRef }) {
     document.execCommand(command, false, value);
   };
 
-  const buttonStyle =
-    "min-w-10 px-3 py-2 text-sm sm:text-base bg-[#6665B3] text-white rounded-lg hover:bg-[#b493ff] hover:text-black transition";
+  const buttonStyle = "min-w-10 px-3 py-2 text-sm sm:text-base bg-[#6665B3] text-white rounded-lg hover:bg-[#b493ff] hover:text-black transition";
 
   return (
     <div className="w-full flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-[#33235A] p-3 sm:p-5 rounded-xl">
 
-      {/* Bold */}
       <button
         type="button"
         onMouseDown={(e) => e.preventDefault()}
@@ -23,7 +21,6 @@ function Toolbar({ editorRef }) {
         <b>B</b>
       </button>
 
-      {/* Italic */}
       <button
         type="button"
         onMouseDown={(e) => e.preventDefault()}
@@ -34,7 +31,6 @@ function Toolbar({ editorRef }) {
         <i>I</i>
       </button>
 
-      {/* Underline */}
       <button
         type="button"
         onMouseDown={(e) => e.preventDefault()}
@@ -45,7 +41,6 @@ function Toolbar({ editorRef }) {
         <u>U</u>
       </button>
 
-      {/* Alignment */}
       <button
         type="button"
         onMouseDown={(e) => e.preventDefault()}
@@ -76,7 +71,6 @@ function Toolbar({ editorRef }) {
         ⇥
       </button>
 
-      {/* Text Color */}
       <label className="flex items-center gap-2 text-white text-xs sm:text-sm bg-[#6665B3] px-3 py-2 rounded-lg">
         Text
         <input
@@ -87,7 +81,6 @@ function Toolbar({ editorRef }) {
         />
       </label>
 
-      {/* Highlight Color */}
       <label className="flex items-center gap-2 text-white text-xs sm:text-sm bg-[#6665B3] px-3 py-2 rounded-lg">
         Highlight
         <input
@@ -98,7 +91,6 @@ function Toolbar({ editorRef }) {
         />
       </label>
 
-      {/* Font Size */}
       <select
         onChange={(e) => formatText("fontSize", e.target.value)}
         className="max-w-full px-3 py-2 text-sm sm:text-base rounded-lg bg-white text-[#33235A] outline-none"
